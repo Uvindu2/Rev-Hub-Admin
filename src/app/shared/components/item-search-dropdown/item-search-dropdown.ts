@@ -39,12 +39,17 @@ export class ItemSearchDropdown implements OnChanges {
 
   // Enable only for invoice item dropdowns
   @Input() showAddNewOption = false;
+  @Input() overlayMode = false;
 
   // Notify the parent invoice form
   @Output() addNewItem = new EventEmitter<void>();
 
-  @ViewChild('searchInput')
-  searchInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('dropdownTrigger')
+  dropdownTrigger?: ElementRef<HTMLElement>;
+
+  overlayTop = 0;
+  overlayLeft = 0;
+  overlayWidth = 0;
 
   disabled = false;
   isOpen = false;
@@ -74,6 +79,7 @@ export class ItemSearchDropdown implements OnChanges {
     ) {
       this.updateDisplayLabel();
     }
+
   }
 
   get isInvalid(): boolean {
@@ -111,17 +117,44 @@ export class ItemSearchDropdown implements OnChanges {
       return;
     }
 
-    this.isOpen = !this.isOpen;
-
     if (this.isOpen) {
-      this.searchText = '';
-
-      setTimeout(() => {
-        this.searchInput?.nativeElement.focus();
-      });
-    } else {
+      this.isOpen = false;
       this.onTouched();
+    } else {
+      this.openDropdown();
     }
+  }
+
+  private openDropdown(): void {
+    this.isOpen = true;
+    this.searchText = '';
+    this.updateOverlayPosition();
+  }
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    this.updateOverlayPosition();
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.updateOverlayPosition();
+  }
+
+  private updateOverlayPosition(): void {
+    if (!this.isOpen || !this.overlayMode || !this.dropdownTrigger) {
+      return;
+    }
+
+    const triggerRect = this.dropdownTrigger.nativeElement.getBoundingClientRect();
+    const gap = 4;
+
+    this.overlayWidth = Math.min(triggerRect.width, window.innerWidth - 16);
+    this.overlayLeft = Math.max(
+      8,
+      Math.min(triggerRect.left, window.innerWidth - this.overlayWidth - 8)
+    );
+    this.overlayTop = triggerRect.bottom + gap;
   }
 
   @HostListener('document:click', ['$event'])

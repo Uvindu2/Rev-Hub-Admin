@@ -207,12 +207,23 @@
 
                 <!-- SERVICE ITEM / PART -->
                 <td>
-                  <input
-                    *ngIf="part.get('isManual')?.value; else itemDropdown"
-                    type="text"
-                    formControlName="name"
-                    class="dark-input cell-input"
-                    placeholder="Enter item name..." />
+                  <div *ngIf="part.get('isManual')?.value; else itemDropdown" class="manual-item-entry">
+                    <input
+                      type="text"
+                      formControlName="name"
+                      class="dark-input cell-input"
+                      placeholder="Enter item name..." />
+                    <button
+                      type="button"
+                      class="return-to-item-dropdown"
+                      title="Back to item list"
+                      aria-label="Back to item list"
+                      (click)="returnToItemDropdown(selectedLaborIndex, j, $event)">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-2" />
+                      </svg>
+                    </button>
+                  </div>
 
                   <ng-template #itemDropdown>
                     <app-item-search-dropdown
@@ -224,8 +235,9 @@
                       [showAllOption]="false"
                       placeholder="Select Item / Part..."
                       searchPlaceholder="Search items..."
-                      errorMessage="Please select an item."
+                      errorMessage=""
                       [showAddNewOption]="true"
+                      [overlayMode]="true"
                       (addNewItem)="enableNewItemMode(selectedLaborIndex, j)">
                     </app-item-search-dropdown>
                   </ng-template>

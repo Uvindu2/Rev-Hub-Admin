@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://revhubbackend-production.up.railway.app'
+  apiUrl: 'https://rev-hub-backend-production.up.railway.app'
 };

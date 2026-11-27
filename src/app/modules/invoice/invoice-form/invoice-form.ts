@@ -316,6 +316,28 @@ export class InvoiceForm implements OnInit {
     this.cdr.markForCheck();
   }
 
+  returnToItemDropdown(laborIndex: number, partIndex: number, event: Event): void {
+    event.stopPropagation();
+    const part = this.getPartFormGroup(laborIndex, partIndex);
+
+    part.patchValue({
+      isManual: false,
+      itemId: null,
+      name: '',
+      unitType: '',
+      unitPrice: 0,
+      supplierPrice: 0,
+      total: 0
+    }, { emitEvent: false });
+
+    part.get('itemId')?.setValidators(Validators.required);
+    part.get('supplierPrice')?.setValidators([Validators.min(0)]);
+    part.get('itemId')?.updateValueAndValidity({ emitEvent: false });
+    part.get('supplierPrice')?.updateValueAndValidity({ emitEvent: false });
+
+    this.cdr.markForCheck();
+  }
+
   // ---------------- TOTALS ----------------
 
   get totalPartsCost(): number {

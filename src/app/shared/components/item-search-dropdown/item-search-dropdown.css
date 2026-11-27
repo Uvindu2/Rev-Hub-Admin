@@ -91,6 +91,12 @@ label {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
 }
 
+.dropdown-options-box.overlay {
+  position: fixed;
+  z-index: 5000;
+  bottom: auto;
+}
+
 .dropdown-search-wrapper {
   position: relative;
   padding: 8px;

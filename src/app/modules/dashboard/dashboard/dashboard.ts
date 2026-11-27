@@ -5,7 +5,7 @@ import { Subscription, filter } from 'rxjs';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {
   faBars, faBox, faCar, faChartLine, faChevronDown, faClipboardList,
-  faFileLines, faGauge, faUser, faUserGroup, faWrench, faXRay
+  faFileLines, faGauge, faUser, faUserGroup, faWrench, faXRay, faXmark
 } from '@fortawesome/free-solid-svg-icons';
 import { AuthService } from '../../../services/auth.service';
 
@@ -30,6 +30,7 @@ export class Dashboard implements OnInit, OnDestroy {
   faBars = faBars;
   faBox = faBox;
   faClipboardList = faClipboardList;
+  faClose = faXmark;
 
   isSidebarCollapsed = false;
   isDropdownOpen = false;

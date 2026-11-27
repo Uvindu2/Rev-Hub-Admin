@@ -74,7 +74,7 @@
 
 .split-workspace {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: 15px;
   min-height: 450px;
   margin-bottom: 20px;
@@ -106,8 +106,9 @@
 
 .search-box {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
   width: 100%;
   margin-bottom: 10px;
 }
@@ -138,11 +139,10 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  flex: 0 0 105px;
-  width: 105px;
+  flex: 0 0 38px;
   height: 38px;
-  position: relative;
-  top: -15px;
+  width: 100%;
+  position: static;
   padding: 0 12px;
   background: #b91c1c;
   color: #fff;
@@ -443,11 +443,14 @@
 
 .parts-container {
   width: 100%;
+  overflow-x: auto;
+  padding-bottom: 45px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .matrix-table {
   width: 100%;
-  min-width: 600px;
+  min-width: 760px;
   border-collapse: collapse;
 }
 
@@ -467,10 +470,83 @@
   vertical-align: middle;
 }
 
+.matrix-table td:nth-child(2) {
+  width: 30%;
+  min-width: 220px;
+}
+
 .cell-input {
   width: 100%;
   min-width: 60px;
   box-sizing: border-box;
+}
+
+.matrix-table td:nth-child(2) > .cell-input,
+.manual-item-entry .cell-input {
+  height: 36px;
+  min-height: 36px;
+}
+
+.manual-item-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.manual-item-entry .cell-input {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+}
+
+.return-to-item-dropdown {
+  display: inline-flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  background: #242424;
+  border: 1px solid #4b5563;
+  border-radius: 4px;
+  color: #d1d5db;
+  cursor: pointer;
+}
+
+.return-to-item-dropdown svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.return-to-item-dropdown:hover,
+.return-to-item-dropdown:focus-visible {
+  background: #2d0b0f;
+  border-color: #b91c1c;
+  color: #fff;
+  outline: none;
+}
+
+/* The shared item dropdown adds bottom spacing for standalone form fields.
+   Remove it in the table so its control aligns with the neighboring cells. */
+:host ::ng-deep .matrix-table app-item-search-dropdown .dropdown-container {
+  position: relative;
+  margin-bottom: 0;
+}
+
+:host ::ng-deep .matrix-table app-item-search-dropdown .dropdown-error-msg {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  z-index: 5;
+  margin-top: 0;
+  white-space: nowrap;
 }
 
 .total-output {
@@ -727,13 +803,46 @@
 
 @media (max-width: 992px) {
   .split-workspace {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(185px, 0.34fr) minmax(0, 1fr);
     min-height: auto;
   }
 
   .left-panel,
   .right-panel {
-    max-height: 300px;
+    max-height: 450px;
+    min-width: 0;
+  }
+
+  .right-panel {
+    padding: 12px;
+  }
+
+  .active-workspace-header {
+    align-items: stretch;
+  }
+
+  .task-field,
+  .fee-field {
+    display: grid;
+    grid-template-columns: minmax(92px, max-content) minmax(0, 1fr);
+    align-items: center;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .task-field label,
+  .fee-field label {
+    text-align: right;
+  }
+
+  .task-field .custom-labor-dropdown {
+    min-width: 0;
+    max-width: none;
+  }
+
+  .fee-field .dark-input {
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .summary-grid {
@@ -741,8 +850,25 @@
   }
 
   .btn-search-action {
-    flex-basis: 100px;
+    flex: 0 0 38px;
+    align-self: flex-end;
     width: 100px;
+  }
+
+}
+
+@media (max-width: 700px) {
+  .split-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .left-panel {
+    max-height: 260px;
+  }
+
+  .right-panel {
+    max-height: none;
   }
 }
 
@@ -768,18 +894,13 @@
     max-width: 100%;
   }
 
-  .search-box {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
   .search-box .filter-group {
     width: 100%;
     flex: none;
   }
 
   .btn-search-action {
-    top: 0;
+    align-self: stretch;
     width: 100%;
     height: 40px;
     flex: 0 0 40px;
