@@ -54,6 +54,10 @@
   display: none;
 }
 
+.sidebar-backdrop {
+  display: none;
+}
+
 .sidebar .logo-container,
 .sidebar .navigation-container {
   flex: 0 0 auto;
@@ -522,6 +526,16 @@ th, td {
 }
 
 @media screen and (max-width: 768px) {
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    border: 0;
+    background: rgba(0, 0, 0, 0.62);
+    cursor: pointer;
+  }
+
   .sidebar {
     position: fixed;
     top: 0;
@@ -570,6 +584,12 @@ th, td {
     border-right: 1px solid #1f1f1f;
   }
 
+  .sidebar:not(.collapsed) {
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.45);
+  }
+
   .cards,
   .grid,
   .bottom-grid {
@@ -587,6 +607,26 @@ th, td {
 
   .topbar {
     padding: 0 10px;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #0a0a0a;
+  }
+
+  .menu-icon,
+  .sidebar ul li {
+    min-height: 44px;
+  }
+
+  .main {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .grid > *,
+  .cards > * {
+    min-width: 0;
   }
   
   .topbar h1 {
@@ -604,6 +644,15 @@ th, td {
 }
 
 @media screen and (max-width: 480px) {
+  .topbar {
+    height: 54px;
+  }
+
+  .topbar h1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .topbar .right {
     gap: 10px;
   }

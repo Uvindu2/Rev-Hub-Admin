@@ -908,6 +908,132 @@ body {
   }
 }
 
+/* Keep shared content usable on phones and small tablets. Desktop rules above remain intact. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  min-height: 100%;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .page-header {
+    padding: 16px 0 0;
+  }
+
+  .card-container,
+  .filter-card-section {
+    padding: 14px;
+    border-radius: 8px;
+  }
+
+  .table-header {
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .controls-left,
+  .actions-right {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .actions-right {
+    width: 100%;
+  }
+
+  .search-box {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  .search-box input {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .btn-add {
+    min-height: 42px;
+  }
+
+  .filter-grid-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .filter-actions-group {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+
+  .filter-actions-group > button {
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 42px;
+  }
+
+  .custom-footer-layout,
+  .table-footer-summary {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    margin-top: 16px !important;
+  }
+
+  .left-counter-anchor,
+  .record-counter {
+    width: 100%;
+    text-align: center;
+  }
+
+  .right-controls-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px !important;
+    margin: 0 !important;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-container,
+  .filter-card-section {
+    padding: 12px;
+  }
+
+  .custom-footer-layout .pagination,
+  .pagination {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
 
 /* =========================================================
    DISABLED CUSTOM DROPDOWNS

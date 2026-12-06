@@ -4,7 +4,7 @@
   top: 25px;
   right: 25px;
   z-index: 9999;
-  min-width: 320px;
+  min-width: min(320px, calc(100vw - 32px));
   max-width: 420px;
   padding: 16px 20px;
   padding-right: 36px; /* Extra space so text doesn't flow under the close button */
@@ -14,6 +14,17 @@
   align-items: flex-start;
   animation: slideInRight 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (max-width: 480px) {
+  .notification-toast {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    left: max(12px, env(safe-area-inset-left));
+    width: auto;
+    max-width: none;
+    padding: 14px 36px 14px 14px;
+  }
 }
 
 /* Absolute Positioning for Top-Right Close Button */

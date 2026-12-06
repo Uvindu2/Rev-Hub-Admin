@@ -32,7 +32,7 @@ export class Dashboard implements OnInit, OnDestroy {
   faClipboardList = faClipboardList;
   faClose = faXmark;
 
-  isSidebarCollapsed = false;
+  isSidebarCollapsed = typeof window !== 'undefined' && window.innerWidth <= 768;
   isDropdownOpen = false;
   currentTitle = 'Dashboard';
   currentUsername = 'Admin';
@@ -143,6 +143,12 @@ export class Dashboard implements OnInit, OnDestroy {
 
   toggleSidebar(): void {
     this.isSidebarCollapsed = !this.isSidebarCollapsed;
+  }
+
+  closeSidebar(): void {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      this.isSidebarCollapsed = true;
+    }
   }
 
   toggleDropdown(): void {

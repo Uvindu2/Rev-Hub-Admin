@@ -1,4 +1,10 @@
 <div class="layout">
+  <button
+    *ngIf="!isSidebarCollapsed"
+    type="button"
+    class="sidebar-backdrop"
+    aria-label="Close navigation"
+    (click)="closeSidebar()"></button>
   <div class="sidebar" [class.collapsed]="isSidebarCollapsed">
     <button
       *ngIf="!isSidebarCollapsed"
@@ -14,42 +20,42 @@
     </div>
 
     <ul>
-      <li routerLink="/dashboard/overview" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <li routerLink="/dashboard/overview" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeSidebar()">
         <fa-icon [icon]="faDashboard"></fa-icon>
         <span>Dashboard</span>
       </li>
 
-      <li routerLink="/dashboard/job-cards" routerLinkActive="active">
+      <li routerLink="/dashboard/job-cards" routerLinkActive="active" (click)="closeSidebar()">
         <fa-icon [icon]="faXRay"></fa-icon>
         <span>Job Cards</span>
       </li>
 
-      <li routerLink="/dashboard/invoices" routerLinkActive="active">
+      <li routerLink="/dashboard/invoices" routerLinkActive="active" (click)="closeSidebar()">
         <fa-icon [icon]="faFileLines"></fa-icon>
         <span>Invoices</span>
       </li>
 
-      <li routerLink="/dashboard/customers" routerLinkActive="active">
+      <li routerLink="/dashboard/customers" routerLinkActive="active" (click)="closeSidebar()">
         <fa-icon [icon]="faUsers"></fa-icon>
         <span>Customers</span>
       </li>
 
-      <li routerLink="/dashboard/technicians" routerLinkActive="active">
+      <li routerLink="/dashboard/technicians" routerLinkActive="active" (click)="closeSidebar()">
         <fa-icon [icon]="faWrench"></fa-icon>
         <span>Technicians</span>
       </li>
 
-      <li routerLink="/dashboard/vehicles" routerLinkActive="active">
+      <li routerLink="/dashboard/vehicles" routerLinkActive="active" (click)="closeSidebar()">
         <fa-icon [icon]="faCar"></fa-icon>
         <span>Vehicles</span>
       </li>
 
-      <li routerLink="/dashboard/items" routerLinkActive="active">
+      <li routerLink="/dashboard/items" routerLinkActive="active" (click)="closeSidebar()">
         <fa-icon [icon]="faBox"></fa-icon>
         <span>Items</span>
       </li>
 
-      <li routerLink="/dashboard/labor-activities" routerLinkActive="active">
+      <li routerLink="/dashboard/labor-activities" routerLinkActive="active" (click)="closeSidebar()">
         <fa-icon [icon]="faClipboardList"></fa-icon>
         <span>Labor Activities</span>
       </li>
@@ -59,7 +65,7 @@
 <!--        <span>Reports</span>-->
 <!--      </li>-->
 
-      <li routerLink="/dashboard/users" routerLinkActive="active">
+      <li routerLink="/dashboard/users" routerLinkActive="active" (click)="closeSidebar()">
         <fa-icon [icon]="faUsers"></fa-icon>
         <span>Users</span>
       </li>
