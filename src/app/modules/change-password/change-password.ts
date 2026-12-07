@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
 import {NgIf} from "@angular/common";
 import {AdminService} from '../../services/admin.service';
@@ -18,8 +18,6 @@ import {Router} from '@angular/router';
   styleUrl: './change-password.css',
 })
 export class ChangePassword implements OnInit {
-
-  @Output() cancel = new EventEmitter();
 
   changePwdForm!: FormGroup;
   isSubmitting = false;
