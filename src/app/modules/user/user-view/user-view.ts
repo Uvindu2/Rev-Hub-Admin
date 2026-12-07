@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnInit } from '@angular/core';
 import { NgClass, NgForOf, NgIf } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -7,6 +7,7 @@ import { AdminService } from '../../../services/admin.service';
 import { UserTableViewResponseDTO } from '../../../dto/response/UserTableViewResponseDTO';
 import { UserIdNameResponseDto } from '../../../dto/response/UserIdNameResponseDto';
 import { Dropdown } from '../../../shared/components/dropdown/dropdown';
+import { isMobileViewport } from '../../../shared/utils/mobile-viewport';
 
 @Component({
   selector: 'app-user-view',
@@ -39,6 +40,7 @@ export class UserView implements OnInit {
   isLoading = false;
   isSearch = false;
   filtersExpanded = true;
+  private isMobileLayout = false;
 
   constructor(
     private readonly fb: FormBuilder,
@@ -50,6 +52,8 @@ export class UserView implements OnInit {
   }
 
   ngOnInit(): void {
+    this.isMobileLayout = isMobileViewport();
+    this.filtersExpanded = !this.isMobileLayout;
     this.fetchUserNames();
     this.fetchUserRoles();
     this.fetchUsers();
@@ -195,6 +199,16 @@ export class UserView implements OnInit {
 
   toggleFilters(): void {
     this.filtersExpanded = !this.filtersExpanded;
+  }
+
+  @HostListener('window:resize')
+  onViewportResize(): void {
+    const isMobile = isMobileViewport();
+    if (isMobile === this.isMobileLayout) return;
+
+    this.isMobileLayout = isMobile;
+    this.filtersExpanded = !isMobile;
+    this.cdr.markForCheck();
   }
 
   get activeFilterCount(): number {

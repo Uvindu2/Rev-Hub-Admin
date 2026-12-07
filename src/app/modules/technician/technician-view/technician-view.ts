@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core'; // Fixed: Added OnInit import
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, HostListener, OnInit} from '@angular/core'; // Fixed: Added OnInit import
 import {CommonModule} from '@angular/common';
 import {AdminService} from '../../../services/admin.service';
 import {NotificationService} from '../../../services/notificationService';
@@ -10,6 +10,7 @@ import {TechnicianResponseProjection} from '../../../dto/response/TechnicianResp
 import {finalize} from 'rxjs';
 import {TechnicianNameResponseProjection} from '../../../dto/response/TechnicianNameResponseProjection';
 import {Dropdown} from '../../../shared/components/dropdown/dropdown'; // Fixed: Added CommonModule import
+import {isMobileViewport} from '../../../shared/utils/mobile-viewport';
 
 @Component({
   selector: 'app-technician-view',
@@ -52,6 +53,7 @@ export class TechnicianView implements OnInit {
   isViewModalOpen: boolean = false;
   isLoading: boolean = false;
   filtersExpanded = true;
+  private isMobileLayout = false;
 
   constructor(
     private readonly fb: FormBuilder,
@@ -63,6 +65,8 @@ export class TechnicianView implements OnInit {
   }
 
   ngOnInit(): void {
+    this.isMobileLayout = isMobileViewport();
+    this.filtersExpanded = !this.isMobileLayout;
     this.fetchTechnicianIdNames();
     this.fetchTechnicians();
   }
@@ -261,6 +265,16 @@ export class TechnicianView implements OnInit {
 
   toggleFilters(): void {
     this.filtersExpanded = !this.filtersExpanded;
+  }
+
+  @HostListener('window:resize')
+  onViewportResize(): void {
+    const isMobile = isMobileViewport();
+    if (isMobile === this.isMobileLayout) return;
+
+    this.isMobileLayout = isMobile;
+    this.filtersExpanded = !isMobile;
+    this.cdr.markForCheck();
   }
 
   get activeFilterCount(): number {

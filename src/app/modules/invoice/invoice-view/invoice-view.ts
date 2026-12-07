@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, HostListener, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {InvoiceTableViewResponseProjection} from '../../../dto/response/InvoiceTableViewResponseProjection';
@@ -7,6 +7,7 @@ import {NotificationService} from '../../../services/notificationService';
 import {finalize} from 'rxjs';
 import {DomSanitizer, SafeResourceUrl} from '@angular/platform-browser';
 import {Router} from '@angular/router';
+import {isMobileViewport} from '../../../shared/utils/mobile-viewport';
 
 @Component({
   selector: 'app-invoice-view',
@@ -35,6 +36,7 @@ export class InvoiceView implements OnInit {
 
   isLoading: boolean = false;
   filtersExpanded = true;
+  private isMobileLayout = false;
 
   constructor(
     private readonly fb: FormBuilder,
@@ -47,6 +49,8 @@ export class InvoiceView implements OnInit {
   }
 
   ngOnInit(): void {
+    this.isMobileLayout = isMobileViewport();
+    this.filtersExpanded = !this.isMobileLayout;
     this.fetchInvoices();
   }
 
@@ -125,6 +129,16 @@ export class InvoiceView implements OnInit {
 
   toggleFilters(): void {
     this.filtersExpanded = !this.filtersExpanded;
+  }
+
+  @HostListener('window:resize')
+  onViewportResize(): void {
+    const isMobile = isMobileViewport();
+    if (isMobile === this.isMobileLayout) return;
+
+    this.isMobileLayout = isMobile;
+    this.filtersExpanded = !isMobile;
+    this.cdr.markForCheck();
   }
 
   get activeFilterCount(): number {

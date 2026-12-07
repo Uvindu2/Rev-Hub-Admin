@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -7,6 +7,7 @@ import { finalize } from 'rxjs';
 import { VehicleTableViewResponseProjection } from '../../../dto/response/VehicleTableViewResponseProjection';
 import { AdminService } from '../../../services/admin.service';
 import { SearchDropdown } from '../../../shared/components/search-dropdown/search-dropdown';
+import { isMobileViewport } from '../../../shared/utils/mobile-viewport';
 
 @Component({
   selector: 'app-vehicle-view',
@@ -41,6 +42,7 @@ export class VehicleView implements OnInit {
   isLoading = false;
   isSearch = false;
   filtersExpanded = true;
+  private isMobileLayout = false;
 
   constructor(
     private readonly fb: FormBuilder,
@@ -52,6 +54,8 @@ export class VehicleView implements OnInit {
   }
 
   ngOnInit(): void {
+    this.isMobileLayout = isMobileViewport();
+    this.filtersExpanded = !this.isMobileLayout;
     this.fetchVehicleRegNos();
     this.fetchVehicleVinNos();
     this.fetchVehicles();
@@ -215,6 +219,16 @@ export class VehicleView implements OnInit {
 
   toggleFilters(): void {
     this.filtersExpanded = !this.filtersExpanded;
+  }
+
+  @HostListener('window:resize')
+  onViewportResize(): void {
+    const isMobile = isMobileViewport();
+    if (isMobile === this.isMobileLayout) return;
+
+    this.isMobileLayout = isMobile;
+    this.filtersExpanded = !isMobile;
+    this.cdr.markForCheck();
   }
 
   get activeFilterCount(): number {
