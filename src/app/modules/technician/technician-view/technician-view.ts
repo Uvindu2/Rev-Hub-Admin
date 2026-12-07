@@ -51,6 +51,7 @@ export class TechnicianView implements OnInit {
   isEditModalOpen: boolean = false;
   isViewModalOpen: boolean = false;
   isLoading: boolean = false;
+  filtersExpanded = true;
 
   constructor(
     private readonly fb: FormBuilder,
@@ -256,5 +257,15 @@ export class TechnicianView implements OnInit {
     console.log('Applying filters:', formValues);
     this.currentPage = 1;
     this.fetchTechnicians();
+  }
+
+  toggleFilters(): void {
+    this.filtersExpanded = !this.filtersExpanded;
+  }
+
+  get activeFilterCount(): number {
+    return Object.values(this.filterForm?.value ?? {})
+      .filter(value => typeof value === 'string' ? value.trim() !== '' : value !== null && value !== undefined)
+      .length;
   }
 }

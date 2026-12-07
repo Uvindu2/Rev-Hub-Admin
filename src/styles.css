@@ -55,6 +55,19 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
+.page-action-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .page-action-toolbar > .btn-add {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 
 /* =========================================
    FILTER CARD
@@ -75,6 +88,104 @@ body {
   padding-bottom: 16px;
   margin-bottom: 16px;
   border-bottom: 1px solid #262626;
+}
+
+.filter-title-wrapper h3 {
+  margin: 0;
+}
+
+.filter-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  color: #e5e5e5;
+  background: #1e1e1e;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.filter-panel-toggle:hover,
+.filter-panel-toggle:focus-visible {
+  background: #262626;
+  border-color: #dc2626;
+}
+
+.filter-panel-toggle:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
+.filter-panel-icon {
+  width: 18px;
+  height: 18px;
+  color: #f87171;
+}
+
+.filter-panel-count {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0 5px;
+  color: #fff;
+  background: #b91c1c;
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+.filter-panel-chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.filter-panel-chevron.is-expanded {
+  transform: rotate(180deg);
+}
+
+.filter-panel-fields {
+  display: block;
+}
+
+.filter-panel-fields.is-collapsed {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .filter-card-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .filter-header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .filter-panel-toggle {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-panel-toggle,
+  .filter-panel-chevron {
+    transition: none;
+  }
 }
 
 .filter-title-wrapper {
@@ -151,19 +262,23 @@ body {
    ========================================= */
 
 .filter-actions-group {
-  grid-column: span 2;
+  grid-column: 1 / -1;
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
 }
 
 .btn-filter-reset {
   background-color: #1e1e1e;
   color: #9e9e9e;
   border: 1px solid #3a3a3a;
-  padding: 8px 16px;
+  width: 120px;
+  min-width: 120px;
+  height: 42px;
+  padding: 8px 12px;
   border-radius: 6px;
-  min-height: 40px;
+  min-height: 42px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -171,6 +286,7 @@ body {
   cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   transition: all 0.2s;
 }
@@ -184,13 +300,17 @@ body {
   background-color: #dc2626;
   color: #ffffff;
   border: none;
-  padding: 8px 20px;
+  width: 120px;
+  min-width: 120px;
+  height: 42px;
+  padding: 8px 12px;
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
   transition: background-color 0.15s ease, transform 0.1s ease;
@@ -725,7 +845,7 @@ body {
   }
 
   .filter-actions-group {
-    grid-column: span 3;
+    grid-column: 1 / -1;
   }
 }
 
@@ -751,18 +871,12 @@ body {
   }
 
   .filter-actions-group {
-    grid-column: span 2;
+    grid-column: 1 / -1;
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 10px;
     margin-top: 4px;
-  }
-
-  .btn-filter-reset,
-  .btn-filter-search {
-    flex: 0 1 auto;
-    padding: 8px 16px;
   }
 
   .table-header {
@@ -1031,6 +1145,19 @@ canvas {
     max-width: 100%;
     flex-wrap: wrap;
     justify-content: center;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .filter-actions-inline-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .filter-actions-group.filter-actions-inline {
+    grid-column: auto;
+    justify-content: flex-start;
+    margin-top: 0;
   }
 }
 

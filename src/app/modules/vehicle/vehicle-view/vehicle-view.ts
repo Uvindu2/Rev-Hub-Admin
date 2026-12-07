@@ -40,6 +40,7 @@ export class VehicleView implements OnInit {
 
   isLoading = false;
   isSearch = false;
+  filtersExpanded = true;
 
   constructor(
     private readonly fb: FormBuilder,
@@ -210,6 +211,16 @@ export class VehicleView implements OnInit {
 
     this.currentPage = 1;
     this.fetchVehicles();
+  }
+
+  toggleFilters(): void {
+    this.filtersExpanded = !this.filtersExpanded;
+  }
+
+  get activeFilterCount(): number {
+    return Object.values(this.filterForm?.value ?? {})
+      .filter(value => typeof value === 'string' ? value.trim() !== '' : value !== null && value !== undefined)
+      .length;
   }
 
   onResetFilters(): void {

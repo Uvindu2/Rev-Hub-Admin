@@ -6,11 +6,30 @@
       <div class="filter-card-header">
         <div class="filter-title-wrapper">
           <span class="filter-title-icon">🔍</span>
-          <h3>SEARCH & FILTERS</h3>
+          <h3>SEARCH &amp; FILTERS</h3>
+        </div>
+
+        <div class="filter-header-actions">
+          <button
+            class="filter-panel-toggle"
+            type="button"
+            (click)="toggleFilters()"
+            [attr.aria-expanded]="filtersExpanded"
+            aria-controls="technician-filter-fields">
+            <svg class="filter-panel-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M4 6h16M7 12h10m-7 6h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>Filters</span>
+            <span class="filter-panel-count" *ngIf="activeFilterCount > 0">{{ activeFilterCount }}</span>
+            <svg class="filter-panel-chevron" [class.is-expanded]="filtersExpanded" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
       </div>
 
       <!-- Filter Inputs Grid Row 1 (Inline Dropdowns & Action Buttons) -->
+      <div id="technician-filter-fields" class="filter-panel-fields" [class.is-collapsed]="!filtersExpanded" [attr.aria-hidden]="!filtersExpanded">
       <div class="filter-grid-row">
         <!-- 1. Vehicle SearchDropdown Filter -->
         <div class="filter-group">
@@ -52,6 +71,7 @@
             🔍 SEARCH
           </button>
         </div>
+      </div>
       </div>
     </div>
 

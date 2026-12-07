@@ -34,6 +34,7 @@ export class InvoiceView implements OnInit {
   sortDirection: string = 'desc';
 
   isLoading: boolean = false;
+  filtersExpanded = true;
 
   constructor(
     private readonly fb: FormBuilder,
@@ -122,10 +123,20 @@ export class InvoiceView implements OnInit {
     this.fetchInvoices();
   }
 
+  toggleFilters(): void {
+    this.filtersExpanded = !this.filtersExpanded;
+  }
+
+  get activeFilterCount(): number {
+    return Object.values(this.filterForm?.value ?? {})
+      .filter(value => typeof value === 'string' ? value.trim() !== '' : value !== null && value !== undefined)
+      .length;
+  }
+
   onResetFilters(): void {
     this.filterForm.reset({
       search: '',
-      status: '',
+      paymentStatus: '',
       dateFrom: '',
       dateTo: ''
     });
