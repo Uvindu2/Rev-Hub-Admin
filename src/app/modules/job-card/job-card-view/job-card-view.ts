@@ -41,6 +41,7 @@ export class JobCardView implements OnInit {
   pageSizes = [5, 10, 20, 50];
 
   isLoading = false;
+  filtersExpanded = true;
 
   technicianNameProjection: TechnicianNameResponseProjection[] = [];
 
@@ -137,6 +138,16 @@ export class JobCardView implements OnInit {
   onApplyFilters(): void {
     this.currentPage = 1;
     this.fetchJobCards();
+  }
+
+  toggleFilters(): void {
+    this.filtersExpanded = !this.filtersExpanded;
+  }
+
+  get activeFilterCount(): number {
+    const { search, ...filters } = this.filterForm?.value ?? {};
+    return Object.values(filters).filter(value => value !== null && value !== undefined && value !== '').length
+      + (search?.trim() ? 1 : 0);
   }
 
   onResetFilters(): void {
