@@ -5,7 +5,7 @@ import { Subscription, filter } from 'rxjs';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {
   faBars, faBox, faCar, faChartLine, faChevronDown, faClipboardList,
-  faFileLines, faGauge, faUser, faUserGroup, faWrench, faXRay, faXmark
+  faFileLines, faGauge, faLock, faRightFromBracket, faUser, faUserGroup, faWrench, faXRay, faXmark
 } from '@fortawesome/free-solid-svg-icons';
 import { AuthService } from '../../../services/auth.service';
 
@@ -27,6 +27,9 @@ export class Dashboard implements OnInit, OnDestroy {
   faReports = faChartLine;
   faChevronDown = faChevronDown;
   faUser = faUser;
+  faProfileMenu = faUser;
+  faPasswordMenu = faLock;
+  faLogoutMenu = faRightFromBracket;
   faBars = faBars;
   faBox = faBox;
   faClipboardList = faClipboardList;
@@ -34,9 +37,11 @@ export class Dashboard implements OnInit, OnDestroy {
 
   isSidebarCollapsed = typeof window !== 'undefined' && window.innerWidth <= 768;
   isDropdownOpen = false;
+  selectedMenuItem = '';
   currentTitle = 'Dashboard';
   currentUsername = 'Admin';
   private routerSubscription?: Subscription;
+  private dropdownCloseTimer?: ReturnType<typeof setTimeout>;
 
   pageTitles: Record<string, string> = {
     overview: 'Dashboard',
@@ -155,17 +160,38 @@ export class Dashboard implements OnInit, OnDestroy {
     this.isDropdownOpen = !this.isDropdownOpen;
   }
 
-  openProfile(): void {
+  closeDropdown(): void {
+    if (this.dropdownCloseTimer) {
+      clearTimeout(this.dropdownCloseTimer);
+      this.dropdownCloseTimer = undefined;
+    }
     this.isDropdownOpen = false;
+    this.selectedMenuItem = '';
+  }
+
+  selectDropdownItem(item: 'profile' | 'password'): void {
+    this.selectedMenuItem = item;
+    if (this.dropdownCloseTimer) clearTimeout(this.dropdownCloseTimer);
+    this.dropdownCloseTimer = setTimeout(() => this.closeDropdown(), 220);
+  }
+
+  openProfile(): void {
+    this.closeDropdown();
     this.router.navigate(['/dashboard/profile']);
   }
 
   logout(): void {
-    this.authService.logout();
-    this.router.navigate(['/login']);
+    this.selectedMenuItem = 'logout';
+    if (this.dropdownCloseTimer) clearTimeout(this.dropdownCloseTimer);
+    this.dropdownCloseTimer = setTimeout(() => {
+      this.closeDropdown();
+      this.authService.logout();
+      this.router.navigate(['/login']);
+    }, 180);
   }
 
   ngOnDestroy(): void {
+    if (this.dropdownCloseTimer) clearTimeout(this.dropdownCloseTimer);
     this.routerSubscription?.unsubscribe();
   }
 }

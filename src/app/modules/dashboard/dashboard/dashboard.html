@@ -95,11 +95,20 @@
           <span class="username">{{ currentUsername }}</span>
           <fa-icon [icon]="faChevronDown"></fa-icon>
 
-          <div class="dropdown-menu" *ngIf="isDropdownOpen">
+          <div class="dropdown-menu" *ngIf="isDropdownOpen" (click)="$event.stopPropagation()">
             <ul>
-              <li (click)="openProfile()">Profile</li>
-              <li routerLink="/dashboard/change-password">Change Password</li>
-              <li (click)="logout()">Logout</li>
+              <li routerLink="/dashboard/profile" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeDropdown()">
+                <fa-icon [icon]="faProfileMenu"></fa-icon>
+                <span>Profile</span>
+              </li>
+              <li routerLink="/dashboard/change-password" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeDropdown()">
+                <fa-icon [icon]="faPasswordMenu"></fa-icon>
+                <span>Change Password</span>
+              </li>
+              <li (click)="logout()">
+                <fa-icon [icon]="faLogoutMenu"></fa-icon>
+                <span>Logout</span>
+              </li>
             </ul>
           </div>
         </div>

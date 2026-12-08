@@ -488,7 +488,7 @@ th, td {
   background: #1a1a1a;
   border: 1px solid #333;
   border-radius: 8px;
-  width: 150px;
+  width: 190px;
   margin-top: 10px;
   z-index: 100;     /* Ensures it stays on top */
   padding: 10px 0;
@@ -501,14 +501,38 @@ th, td {
 }
 
 .dropdown-menu li {
-  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
   color: #ccc;
-  transition: 0.2s;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.dropdown-menu li fa-icon {
+  display: inline-flex;
+  justify-content: center;
+  width: 16px;
+  color: #999;
 }
 
 .dropdown-menu li:hover {
-  background: #b30000;
+  background: #292020;
   color: white;
+}
+
+.dropdown-menu li:hover fa-icon {
+  color: #f87171;
+}
+
+.dropdown-menu li.active {
+  background: #b30000;
+  color: #fff;
+  font-weight: 600;
+}
+
+.dropdown-menu li.active fa-icon {
+  color: #fff;
 }
 
 /* =========================================
