@@ -13,6 +13,7 @@ import { NotificationService } from '../../../services/notificationService';
   styleUrl: './login.css',
 })
 export class Login {
+  private readonly rememberedUsernameKey = 'rememberedUsername';
   loginForm: FormGroup;
   statusError = '';
 
@@ -28,7 +29,13 @@ export class Login {
     this.loginForm = this.fb.group({
       username: ['', [Validators.required]],
       password: ['', [Validators.required]],
+      rememberMe: [false],
     });
+
+    const rememberedUsername = localStorage.getItem(this.rememberedUsernameKey);
+    if (rememberedUsername) {
+      this.loginForm.patchValue({ username: rememberedUsername, rememberMe: true });
+    }
   }
 
   onLoginSubmit(): void {
@@ -37,7 +44,13 @@ export class Login {
       return;
     }
 
-    const { username, password } = this.loginForm.value;
+    const { username, password, rememberMe } = this.loginForm.value;
+
+    if (rememberMe) {
+      localStorage.setItem(this.rememberedUsernameKey, username);
+    } else {
+      localStorage.removeItem(this.rememberedUsernameKey);
+    }
 
     this.authService.login(username, password).subscribe({
       next: () => {
