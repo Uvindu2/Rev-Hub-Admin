@@ -121,9 +121,36 @@ label {
   transform: translateY(-50%);
 
   color: #aaa;
-  font-size: 10px;
+  width: 16px;
+  height: 16px;
 
   pointer-events: none;
+}
+
+.dropdown-toggle svg,
+.dropdown-search-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dropdown-toggle svg {
+  fill: none;
+}
+
+.dropdown-toggle path {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dropdown-toggle svg {
+  transition: transform 0.15s ease;
+}
+
+.dropdown-toggle.is-open svg {
+  transform: rotate(180deg);
 }
 
 
@@ -170,13 +197,14 @@ label {
 .dropdown-search-icon {
   position: absolute;
   top: 50%;
-  left: 20px;
+  left: 16px;
 
   transform: translateY(-50%);
 
   color: #888;
-  font-size: 16px;
-  line-height: 1;
+  width: 16px;
+  height: 16px;
+  z-index: 1;
 
   pointer-events: none;
 }
@@ -186,7 +214,7 @@ label {
    SEARCH INPUT
    ========================================================= */
 
-.dropdown-search-input {
+.dropdown-options-box .dropdown-search-wrapper .dropdown-search-input {
   width: 100%;
   height: 38px;
 

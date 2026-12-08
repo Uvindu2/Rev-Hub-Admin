@@ -231,6 +231,25 @@ body {
   position: relative;
 }
 
+.filter-card-section .select-wrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+}
+
+.filter-card-section .select-wrapper::after {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid #aaa;
+  border-bottom: 1.5px solid #aaa;
+  content: "";
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+}
+
 .filter-card-section input[type="text"],
 .filter-card-section input[type="date"],
 .filter-card-section select {
@@ -244,6 +263,12 @@ body {
   outline: none;
   font-family: inherit;
   transition: border-color 0.2s;
+}
+
+.filter-card-section input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.78;
+  cursor: pointer;
 }
 
 .filter-card-section input[type="text"]:focus,
