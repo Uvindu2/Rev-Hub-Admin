@@ -19,6 +19,7 @@
     "@angular/material": "^21.2.14",
     "@angular/platform-browser": "^22.0.4",
     "@angular/router": "^22.0.4",
+    "@angular/service-worker": "22.2.0",
     "@fortawesome/angular-fontawesome": "^5.0.0",
     "@fortawesome/fontawesome-free": "^7.3.0",
     "@fortawesome/fontawesome-svg-core": "^7.3.0",
