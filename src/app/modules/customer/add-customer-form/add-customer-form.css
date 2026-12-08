@@ -288,6 +288,25 @@
   cursor: not-allowed;
 }
 
+@media (max-width: 600px) {
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 500px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+}
+
 /* Animation entry sequence */
 @keyframes modalFadeIn {
   from {

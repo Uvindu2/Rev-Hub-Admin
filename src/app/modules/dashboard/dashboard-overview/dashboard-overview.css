@@ -98,6 +98,7 @@
 ========================= */
 .main {
   flex: 1;
+  min-width: 0;
   padding: 20px;
   background: #0a0a0a;
   position: relative;
@@ -116,6 +117,8 @@
 }
 
 .topbar h1 {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   font-size: 1.5rem;
   font-weight: 600;
@@ -141,7 +144,7 @@
 ========================= */
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 15px;
   margin-top: 20px;
 }
@@ -205,12 +208,13 @@
 ========================= */
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
   margin-top: 20px;
 }
 
 .box {
+  min-width: 0;
   background: #141414;
   padding: 15px;
   border-radius: 12px;
@@ -218,6 +222,7 @@
 }
 
 .abox {
+  min-width: 0;
   background: #141414;
   padding: 15px;
   border-radius: 12px;
@@ -225,6 +230,7 @@
 }
 
 .fbox {
+  min-width: 0;
   background: #141414;
   padding: 15px;
   border-radius: 12px;
@@ -520,7 +526,12 @@ th, td {
   }
 
   .topbar h1 {
+    flex: 1 1 auto;
+    min-width: 0;
     font-size: 1.1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .car-illustration {
@@ -534,6 +545,12 @@ th, td {
 }
 
 @media screen and (max-width: 480px) {
+  .header-container,
+  .header-container-revenue {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .topbar .right {
     gap: 10px;
   }
@@ -542,16 +559,16 @@ th, td {
     display: none;
   }
 
-    /* Job Status Chart */
+  /* Keep dashboard charts within the available card width on phones. */
   #chart {
-  width: 100%;
-  min-width: 0;
-  min-height: 250px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-}
+    width: 100%;
+    min-width: 0;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
 
   .box {
     min-width: 0;
@@ -564,22 +581,11 @@ th, td {
     min-width: 0;
   }
 
-  .grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-  margin-top: 20px;
-}
-
-  @media screen and (max-width: 1200px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .box table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
-  @media screen and (max-width: 768px) {
-    .grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
 }

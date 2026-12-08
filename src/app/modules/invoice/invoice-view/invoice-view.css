@@ -1,10 +1,29 @@
 .search-icon {
   position: absolute;
-  left: 90%;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   color: #757575;
   font-size: 0.85rem;
   pointer-events: none;
 }
+
+.full-width-search input {
+  width: 100%;
+  padding-left: 34px;
+}
+
+.filter-card-header {
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .filter-card-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
 .desktop-only {
   display: table-cell;
 }
@@ -19,5 +38,32 @@
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .desktop-only {
     display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .filter-grid-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin: 0;
+  }
+
+  .filter-grid-row.filter-row-bottom {
+    margin-top: 8px;
+  }
+
+  .filter-group {
+    gap: 4px;
+  }
+
+  .filter-grid-row .filter-group > .search-box {
+    width: 100%;
+    flex: 0 0 auto;
+    min-height: 42px;
+  }
+
+  .filter-grid-row .filter-actions-group {
+    margin-top: 6px;
   }
 }

@@ -37,10 +37,19 @@
   color: #ef4444;
   border: 1px solid rgba(220, 38, 38, 0.25);
 }
-.button {
-  margin-left: 80pt; /* Space between the two buttons */
-  display: flex;
-  flex-direction: row; /* Ensures they sit side by side horizontally */
-  align-items: center;
-  gap: 10px; /* Space between RESET and SEARCH buttons */
+
+.filter-card-header {
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .filter-card-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .filter-header-actions {
+    margin-top: 12px;
+  }
 }

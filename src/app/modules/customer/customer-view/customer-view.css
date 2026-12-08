@@ -1,3 +1,14 @@
+.filter-card-header {
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .filter-card-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
 /* Custom Counter micro elements layout */
 .job-count-badge {
   background-color: #222222;
