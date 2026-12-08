@@ -41,6 +41,11 @@ export class JobCardForm implements OnInit {
   makeList: VehicleMakeResponseDTO[] = [];
   modelList: VehicleModelResponseDTO[] = [];
   yearList: number[] = [];
+  vehicleRegStatusOptions = [
+    { value: 'registered', label: 'Registered Vehicle' },
+    { value: 'unregistered', label: 'Unregistered Vehicle' },
+    { value: 'unregVinUnknown', label: 'Unregistered Vehicle (VIN Unknown)' },
+  ];
 
   isExistingVehicle = true;
   isExistingCustomer = true;

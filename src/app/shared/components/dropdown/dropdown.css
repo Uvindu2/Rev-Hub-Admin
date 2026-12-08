@@ -130,9 +130,29 @@ label {
   transform: translateY(-50%);
 
   color: #aaa;
-  font-size: 10px;
+  width: 16px;
+  height: 16px;
 
   pointer-events: none;
+}
+
+.dropdown-toggle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  transition: transform 0.15s ease;
+}
+
+.dropdown-toggle path {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dropdown-toggle.is-open svg {
+  transform: rotate(180deg);
 }
 
 

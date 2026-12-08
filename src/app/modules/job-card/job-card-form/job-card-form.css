@@ -150,6 +150,12 @@ textarea {
   font-size: 0.9rem;
 }
 
+.vehicle-registration-status-dropdown {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
 textarea {
   min-height: 100px;
   resize: vertical;

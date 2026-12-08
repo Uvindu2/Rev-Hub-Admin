@@ -27,11 +27,13 @@
           <div class="form-group">
             <label>Vehicle Registration Status <span class="required">*</span></label>
 
-            <select formControlName="vehicleRegStatus" class="dropdown-search-input">
-              <option value="registered">Registered Vehicle</option>
-              <option value="unregistered">Unregistered Vehicle</option>
-              <option value="unregVinUnknown">Unregistered Vehicle (VIN Unknown)</option>
-            </select>
+            <app-dropdown
+              class="vehicle-registration-status-dropdown"
+              formControlName="vehicleRegStatus"
+              [data]="vehicleRegStatusOptions"
+              bindLabel="label"
+              bindValue="value">
+            </app-dropdown>
           </div>
 
           <div class="form-group search-transition" *ngIf="isUnregistered">

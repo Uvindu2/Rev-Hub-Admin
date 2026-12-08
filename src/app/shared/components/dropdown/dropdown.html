@@ -21,9 +21,11 @@
     {{ selectedDisplayLabel || 'Select option...' }}
   </span>
 
-    <span class="dropdown-toggle">
-    {{ isOpen ? '▲' : '▼' }}
-  </span>
+    <span class="dropdown-toggle" [class.is-open]="isOpen" aria-hidden="true">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="m5 7.5 5 5 5-5"/>
+      </svg>
+    </span>
   </div>
 
   <!-- =========================================
