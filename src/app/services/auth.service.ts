@@ -23,11 +23,30 @@ export class AuthService {
   }
 
   isLoggedIn(): boolean {
-    return !!localStorage.getItem('token');
+    return !!this.getToken();
   }
 
   getToken(): string | null {
-    return localStorage.getItem('token');
+    const token = localStorage.getItem('token');
+    if (!token) return null;
+
+    // JWTs carry their expiry in the payload. Remove an expired session before
+    // the router or HTTP interceptor can keep reusing it.
+    const payload = token.split('.')[1];
+    if (payload) {
+      try {
+        const normalized = payload.replace(/-/g, '+').replace(/_/g, '/');
+        const claims = JSON.parse(atob(normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=')));
+        if (typeof claims.exp === 'number' && claims.exp * 1000 <= Date.now()) {
+          this.logout();
+          return null;
+        }
+      } catch {
+        // Opaque or non-standard tokens are validated by the API (401).
+      }
+    }
+
+    return token;
   }
 
   logout(): void {

@@ -20,7 +20,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       // A 401 from login means the credentials are invalid. Keep the user on
       // the login page so the form can display its validation message.
       if (error.status === 401 && !isLoginRequest) {
-        localStorage.clear();
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
         window.location.href = '/login';
       }
       return throwError(() => error);
