@@ -180,6 +180,86 @@ input[readonly] {
   width: 100%;
 }
 
+.phone-number-input {
+  display: grid;
+  grid-template-columns: minmax(84px, 0.45fr) minmax(0, 1.55fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.customer-search-phone {
+  flex: 1;
+  min-width: 0;
+}
+
+.country-code-picker {
+  position: relative;
+  min-width: 0;
+}
+
+.country-code-picker summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid #3a3a3a;
+  border-radius: 5px;
+  background: #2a2a2a;
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.country-code-picker.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.country-code-picker summary::-webkit-details-marker {
+  display: none;
+}
+
+.country-code-picker summary::after {
+  content: '▾';
+  margin-left: 8px;
+  color: #aaaaaa;
+}
+
+.country-code-options {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  width: max(100%, 220px);
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid #3a3a3a;
+  border-radius: 5px;
+  background: #2a2a2a;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.country-code-options button {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.country-code-options button:hover,
+.country-code-options button:focus,
+.country-code-options button.selected {
+  background: #3a3a3a;
+  outline: none;
+}
+
 .flex-1 {
   flex: 1;
   min-width: 0;

@@ -146,7 +146,22 @@
             <label>Search Customer:</label>
 
             <div class="search-input-wrapper">
-              <input type="text" formControlName="customerSearch" placeholder="Type Customer Contact Number...">
+              <div class="phone-number-input customer-search-phone">
+                <details class="country-code-picker" #searchCountryCodeDropdown [class.disabled]="isSearchingCustomer">
+                  <summary aria-label="Select country calling code">
+                    {{ getSelectedCountryDialCode(jobCardForm.get('customerSearchCountry')?.value) }}
+                  </summary>
+                  <div class="country-code-options">
+                    <button type="button" *ngFor="let dialCode of countryDialCodeOptions"
+                            [class.selected]="jobCardForm.get('customerSearchCountry')?.value === dialCode.country"
+                            [disabled]="isSearchingCustomer"
+                            (click)="jobCardForm.get('customerSearchCountry')?.setValue(dialCode.country); searchCountryCodeDropdown.open = false">
+                      {{ dialCode.country }} ({{ dialCode.code }})
+                    </button>
+                  </div>
+                </details>
+                <input type="text" formControlName="customerSearch" inputmode="numeric" pattern="[0-9]*" placeholder="Contact number" [disabled]="isSearchingCustomer">
+              </div>
 
               <button type="button" class="btn-search-action" (click)="onCustomerSearchClick()" [disabled]="isSearchingCustomer">
                 <span *ngIf="isSearchingCustomer" class="buttonSpinner"></span>
@@ -154,14 +169,15 @@
               </button>
             </div>
 
-            <div *ngIf="isInvalid('customerSearch')" class="error-msg">Search contact number is required.</div>
+            <div *ngIf="jobCardForm.get('customerSearch')?.hasError('required') && jobCardForm.get('customerSearch')?.touched" class="error-msg">Search contact number is required.</div>
+            <div *ngIf="jobCardForm.get('customerSearch')?.hasError('pattern') && jobCardForm.get('customerSearch')?.touched" class="error-msg">Enter a phone number using 4 to 14 digits.</div>
 
             <div *ngIf="jobCardForm.get('customerSearch')?.valid && customerNotFound" class="warning-msg">
-              No record found for contact number "{{ jobCardForm.get('customerSearch')?.value }}".
+              No record found for contact number "{{ customerSearchDisplayNumber }}".
             </div>
 
             <div *ngIf="jobCardForm.get('customerSearch')?.valid && customerFound" class="success-msg">
-              Customer found successfully for contact number "{{ jobCardForm.get('customerSearch')?.value }}".
+              Customer found successfully for contact number "{{ customerSearchDisplayNumber }}".
             </div>
           </div>
 
@@ -233,10 +249,27 @@
             <div class="form-group">
               <label>Contact No <span class="required">*</span></label>
 
-              <input type="text" formControlName="broughtByContactNo">
+              <div class="phone-number-input">
+                <details class="country-code-picker" #countryCodeDropdown>
+                  <summary aria-label="Select country calling code">
+                    {{ selectedBroughtByDialCode }}
+                  </summary>
+                  <div class="country-code-options">
+                    <button type="button" *ngFor="let dialCode of countryDialCodeOptions"
+                            [class.selected]="jobCardForm.get('broughtByCountry')?.value === dialCode.country"
+                            (click)="jobCardForm.get('broughtByCountry')?.setValue(dialCode.country); countryCodeDropdown.open = false">
+                      {{ dialCode.country }} ({{ dialCode.code }})
+                    </button>
+                  </div>
+                </details>
+                <input type="text" formControlName="broughtByPhoneNumber" inputmode="numeric" pattern="[0-9]*" placeholder="Phone number">
+              </div>
 
-              <div *ngIf="jobCardForm.get('broughtByContactNo')?.hasError('required') && jobCardForm.get('broughtByContactNo')?.touched" class="error-msg">
+              <div *ngIf="jobCardForm.get('broughtByPhoneNumber')?.hasError('required') && jobCardForm.get('broughtByPhoneNumber')?.touched" class="error-msg">
                 Contact No is required.
+              </div>
+              <div *ngIf="jobCardForm.get('broughtByPhoneNumber')?.hasError('pattern') && jobCardForm.get('broughtByPhoneNumber')?.touched" class="error-msg">
+                Enter a phone number using 4 to 14 digits only.
               </div>
             </div>
 

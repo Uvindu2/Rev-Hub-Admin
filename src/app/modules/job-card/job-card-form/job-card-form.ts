@@ -46,6 +46,23 @@ export class JobCardForm implements OnInit {
     { value: 'unregistered', label: 'Unregistered Vehicle' },
     { value: 'unregVinUnknown', label: 'Unregistered Vehicle (VIN Unknown)' },
   ];
+  countryDialCodeOptions = [
+    { country: 'Australia', code: '+61' }, { country: 'United States', code: '+1' },
+    { country: 'Canada', code: '+1' }, { country: 'United Kingdom', code: '+44' },
+    { country: 'India', code: '+91' }, { country: 'Sri Lanka', code: '+94' },
+    { country: 'New Zealand', code: '+64' }, { country: 'United Arab Emirates', code: '+971' },
+    { country: 'Saudi Arabia', code: '+966' }, { country: 'Singapore', code: '+65' },
+    { country: 'Malaysia', code: '+60' }, { country: 'Pakistan', code: '+92' },
+    { country: 'Bangladesh', code: '+880' }, { country: 'South Africa', code: '+27' },
+    { country: 'Germany', code: '+49' }, { country: 'France', code: '+33' },
+    { country: 'Italy', code: '+39' }, { country: 'Spain', code: '+34' },
+    { country: 'Netherlands', code: '+31' }, { country: 'Japan', code: '+81' },
+    { country: 'China', code: '+86' }, { country: 'Philippines', code: '+63' },
+    { country: 'Indonesia', code: '+62' }, { country: 'Thailand', code: '+66' },
+    { country: 'Ireland', code: '+353' }, { country: 'Brazil', code: '+55' },
+    { country: 'Mexico', code: '+52' }, { country: 'Turkey', code: '+90' },
+    { country: 'Qatar', code: '+974' }, { country: 'Kuwait', code: '+965' },
+  ];
 
   isExistingVehicle = true;
   isExistingCustomer = true;
@@ -124,7 +141,8 @@ export class JobCardForm implements OnInit {
       vehicleRegStatus: ['registered'],
       vehicleSearch: ['', Validators.required],
       unRegVehicleSearch: [''],
-      customerSearch: [''],
+      customerSearchCountry: ['Australia', Validators.required],
+      customerSearch: ['', [Validators.required, Validators.pattern(/^[0-9]{4,14}$/)]],
       entryMode: ['new'],
 
       vehicleRegNo: ['N/A', Validators.required],
@@ -136,11 +154,12 @@ export class JobCardForm implements OnInit {
       otherSpecs: [''],
 
       customerName: ['', Validators.required],
-      contactNumber: ['', Validators.required],
+      contactNumber: [{ value: '', disabled: true }, Validators.required],
       email: ['', [Validators.required, Validators.email]],
       drivingLicenseNumber: [''],
       vehicleBroughtBy:['', Validators.required],
-      broughtByContactNo:['', Validators.required],
+      broughtByCountry: ['Australia', Validators.required],
+      broughtByPhoneNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{4,14}$/)]],
       laborActivitiesSelected: [[], Validators.required],
       assignedTechniciansSelected: [[], Validators.required],
       currentMileage: ['', [Validators.required, Validators.pattern(/^[0-9]+$/)]],
@@ -261,7 +280,7 @@ export class JobCardForm implements OnInit {
       return;
     }
 
-    const customerAndJobCardFields = ['customerName', 'email', 'contactNumber', 'complaint', 'laborActivitiesSelected', 'currentMileage','vehicleBroughtBy','broughtByContactNo', 'assignedTechniciansSelected'];
+    const customerAndJobCardFields = ['customerName', 'email', 'contactNumber', 'complaint', 'laborActivitiesSelected', 'currentMileage','vehicleBroughtBy','broughtByCountry','broughtByPhoneNumber', 'assignedTechniciansSelected'];
     const isCustomerAndJobCardInvalid = customerAndJobCardFields.some(field => this.jobCardForm.get(field)?.invalid);
 
     if (isCustomerAndJobCardInvalid) {
@@ -297,7 +316,7 @@ export class JobCardForm implements OnInit {
       customerComplaintText: formValue.complaint,
       currentMileage: formValue.currentMileage,
       vehicleBroughtBy:formValue.vehicleBroughtBy,
-      broughtByContactNo:formValue.broughtByContactNo,
+      broughtByContactNo: `${this.getSelectedCountryDialCode(formValue.broughtByCountry)}${formValue.broughtByPhoneNumber}`,
       existVehicle: formValue.entryMode === 'existing',
 
       customerSaveRequestDTO: {
@@ -368,12 +387,21 @@ export class JobCardForm implements OnInit {
 
     ['customerName', 'email', 'drivingLicenseNumber'].forEach(field => this.jobCardForm.get(field)?.reset());
 
-    const value = this.jobCardForm.get('customerSearch')?.value?.trim();
+    const number = this.jobCardForm.get('customerSearch')?.value?.trim();
+    const country = this.jobCardForm.get('customerSearchCountry')?.value;
 
-    if (!value) {
+    if (!number) {
       this.notificationService.show('Please type a customer contact number first.', 'warning');
       return;
     }
+
+    if (this.jobCardForm.get('customerSearch')?.invalid) {
+      this.jobCardForm.get('customerSearch')?.markAsTouched();
+      this.notificationService.show('Enter a phone number using 4 to 14 digits.', 'warning');
+      return;
+    }
+
+    const value = `${this.getSelectedCountryDialCode(country)}${number}`;
 
     this.hasSearchedCustomer = true;
     this.isSearchingCustomer = true;
@@ -658,13 +686,28 @@ export class JobCardForm implements OnInit {
       return;
     }
 
-    const controls = [customerNameControl, contactNumberControl, emailControl, drivingLicenseNumberControl];
+    contactNumberControl.disable({ emitEvent: false });
+    const controls = [customerNameControl, emailControl, drivingLicenseNumberControl];
 
     if (this.canEditCustomerDetails) {
       controls.forEach(control => control.enable({ emitEvent: false }));
     } else {
       controls.forEach(control => control.disable({ emitEvent: false }));
     }
+  }
+
+  getSelectedCountryDialCode(country: string): string {
+    return this.countryDialCodeOptions.find(option => option.country === country)?.code ?? '';
+  }
+
+  get customerSearchDisplayNumber(): string {
+    const country = this.jobCardForm.get('customerSearchCountry')?.value;
+    const number = this.jobCardForm.get('customerSearch')?.value;
+    return `${this.getSelectedCountryDialCode(country)}${number || ''}`;
+  }
+
+  get selectedBroughtByDialCode(): string {
+    return this.getSelectedCountryDialCode(this.jobCardForm.get('broughtByCountry')?.value);
   }
 
   get canEditVehicleDetails(): boolean {
