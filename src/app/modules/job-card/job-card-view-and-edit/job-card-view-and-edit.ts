@@ -116,8 +116,19 @@ export class JobCardViewAndEdit implements OnInit {
 
           if (this.isEditMode) {
             this.jobCardForm.enable();
-
-            // Keep your existing disabled-field logic here.
+            [
+              'vehicleRegNo',
+              'vehicleVinNo',
+              'make',
+              'model',
+              'year',
+              'colour',
+              'otherSpecs',
+              'customerName',
+              'contactNumber',
+              'email',
+              'drivingLicenseNumber'
+            ].forEach(controlName => this.jobCardForm.get(controlName)?.disable());
           } else {
             this.jobCardForm.disable();
           }
@@ -179,7 +190,8 @@ export class JobCardViewAndEdit implements OnInit {
       jobId: this.jobCardId,
       laborActivitiesSelected: formValue.laborActivitiesSelected || [],
       assignedTechniciansSelected: formValue.assignedTechniciansSelected || [],
-      customerComplaintText: formValue.complaint || null
+      customerComplaintText: formValue.complaint || null,
+      currentMileage: formValue.currentMileage || 0
     };
 
     this.adminService.modifyJobCardBlobVariant(backendPayload).pipe(
