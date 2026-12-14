@@ -9,7 +9,10 @@
   <div class="card-container" *ngIf="!isLoading">
 
     <div class="form-title-bar">
-      <h2>CREATE INVOICE</h2>
+      <div>
+        <h2>CREATE NEW INVOICE</h2>
+        <p class="form-title-description">Create an invoice by selecting a job card and reviewing its labor, parts, and charges.</p>
+      </div>
     </div>
 
     <form [formGroup]="invoiceForm">
