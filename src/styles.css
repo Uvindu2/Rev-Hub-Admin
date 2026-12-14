@@ -37,7 +37,7 @@ body {
 }
 
 .page-header {
-  padding-top: 36pt;
+  padding-top: 24px;
 }
 
 
@@ -883,7 +883,7 @@ body {
   }
 
   .page-header {
-    padding-top: 20px;
+    padding-top: 24px;
   }
 
   .filter-grid-row {
@@ -1068,7 +1068,7 @@ canvas {
 
 @media (max-width: 767px) {
   .page-header {
-    padding: 16px 0 0;
+    padding: 24px 0 0;
   }
 
   .card-container,
