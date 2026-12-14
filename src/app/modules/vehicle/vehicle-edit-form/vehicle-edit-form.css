@@ -203,6 +203,9 @@
   background-color: #191919;
   border: 1px solid #2b2b2b;
   border-radius: 6px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 
@@ -259,7 +262,12 @@
 
 .table-scroll-container {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #2c2c2c;
+  border-radius: 6px;
+  box-sizing: border-box;
 }
 
 
@@ -281,6 +289,7 @@
   font-size: 12px;
   font-weight: 600;
   text-align: left;
+  white-space: nowrap;
 }
 
 .modal-embedded-table td {
@@ -290,6 +299,17 @@
   color: #dddddd;
   font-size: 13px;
   vertical-align: middle;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.modal-embedded-table .cell-value {
+  display: block;
+  min-width: 0;
+}
+
+.modal-embedded-table .cell-value-email {
+  word-break: break-all;
 }
 
 .modal-embedded-table tbody tr:last-child td {
@@ -510,6 +530,10 @@
 /* Page form styling shared with the item view/edit page. */
 .vehicle-page-container {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
   color: #ccc;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
@@ -534,13 +558,39 @@
   flex-direction: column;
   gap: 20px;
   padding: 0;
-  overflow: visible;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .vehicle-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px 30px;
+}
+
+.vehicle-form-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.vehicle-form-grid-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.vehicle-dropdown-field {
+  min-width: 0;
+  width: 100%;
+}
+
+.vehicle-dropdown-field app-search-dropdown,
+.vehicle-dropdown-field app-dropdown {
+  display: block;
+  width: 100%;
+}
+
+/* Keep form grid spacing even with shared dropdown components */
+:host ::ng-deep .vehicle-dropdown-field .dropdown-container {
+  margin-bottom: 0;
 }
 
 .vehicle-page-container .form-group {
@@ -581,6 +631,15 @@
   padding: 18px;
   background: #222;
   border-color: #3a3a3a;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.vehicle-page-container .table-scroll-container {
+  border-color: #3a3a3a;
+  background: #1b1b1b;
+  max-width: 100%;
 }
 
 .vehicle-page-container .modal-footer {
@@ -629,25 +688,6 @@
   color: #dc3545;
 }
 
-@media (max-width: 768px) {
-  .vehicle-form-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .vehicle-page-container .modal-footer {
-    flex-direction: column-reverse;
-  }
-
-  .vehicle-page-container .modal-footer button {
-    width: 100%;
-  }
-
-  .vehicle-page-container .modal-embedded-table {
-    min-width: 600px;
-  }
-}
-
 
 /* =========================================================
    RESPONSIVE
@@ -675,12 +715,19 @@
     gap: 15px;
   }
 
+  .vehicle-form-grid,
+  .vehicle-form-grid-three,
+  .vehicle-form-grid-four {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
   .customers-management-section {
     padding: 14px;
   }
 
   .section-control-header {
-    align-items: flex-start;
+    align-items: stretch;
     flex-direction: column;
   }
 
@@ -688,13 +735,19 @@
     width: 100%;
   }
 
-  .modal-embedded-table {
-    min-width: 650px;
+  /* Tablet: keep normal table in one view, no horizontal scroll */
+  .table-scroll-container {
+    overflow-x: hidden;
   }
 
-  .modal-embedded-table {
-    display: block;
-    overflow-x: auto;
+  .customer-details-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .customer-details-table th,
+  .customer-details-table td {
+    white-space: normal;
   }
 
   .modal-footer {
@@ -705,8 +758,21 @@
   .modal-footer button {
     width: 100%;
   }
+
+  .vehicle-page-container .modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .vehicle-page-container .modal-footer button {
+    width: 100%;
+  }
+
+  .vehicle-page-container .customers-management-section {
+    padding: 14px;
+  }
 }
 
+/* Mobile only: stack customer table into card rows */
 @media (max-width: 480px) {
 
   .modal-card {
@@ -728,5 +794,103 @@
   .customers-management-section {
     margin-top: 18px;
     padding: 12px;
+  }
+
+  .vehicle-page-container .customers-management-section {
+    padding: 12px;
+  }
+
+  .vehicle-page-container .modal-header {
+    padding: 0 0 12px;
+    margin-bottom: 16px;
+  }
+
+  .vehicle-page-container .modal-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .table-scroll-container {
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .customer-details-table,
+  .customer-details-table thead,
+  .customer-details-table tbody,
+  .customer-details-table tr,
+  .customer-details-table th,
+  .customer-details-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .customer-details-table {
+    table-layout: auto;
+    min-width: 0;
+  }
+
+  .customer-details-table thead {
+    display: none;
+  }
+
+  .customer-details-table tbody tr.customer-data-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 8px;
+  }
+
+  .customer-details-table tbody tr.customer-data-row:hover {
+    background: #1f1f1f;
+  }
+
+  .customer-details-table tbody tr.customer-data-row td {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #e8e8e8;
+  }
+
+  .customer-details-table tbody tr.customer-data-row td::before {
+    content: attr(data-label);
+    color: #9a9a9a;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .customer-details-table tbody tr.customer-data-row .cell-value {
+    text-align: left;
+    word-break: break-word;
+  }
+
+  .customer-details-table tbody tr.customer-data-row .cell-value-email {
+    word-break: break-all;
+  }
+
+  .customer-details-table tbody tr.customer-data-row .actions-cell {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #2c2c2c;
+    margin-top: 2px;
+    padding-top: 10px;
+  }
+
+  .customer-details-table .table-empty-state {
+    display: block;
+    padding: 20px 14px !important;
+    border: 1px dashed #3a3a3a;
+    border-radius: 8px;
+    background: #1b1b1b !important;
   }
 }

@@ -1,41 +1,53 @@
-/* --- Pop-Up Modal Layout Overlay & Backdrop --- */
+/* =========================================================
+   ADD CUSTOMER POPUP — RESPONSIVE MODAL / BOTTOM SHEET
+   ========================================================= */
+
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.65); /* Dark dimming overlay to match dark theme */
-  backdrop-filter: blur(4px); /* Soft blur effect on the parent table beneath */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
   z-index: 1000;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overscroll-behavior: contain;
 }
 
-/* --- Main Form Card Container --- */
 .modal-card {
-  background-color: #151515; /* Matching parent card background */
-  border: 1px solid #262626; /* Matching parent borders */
-  width: 50%;
-  max-width: 500px;
-  border-radius: 8px;
+  background-color: #151515;
+  border: 1px solid #262626;
+  width: 100%;
+  max-width: 520px;
+  max-height: min(860px, calc(100dvh - 48px));
+  border-radius: 10px;
   box-shadow: 0 24px 38px 3px rgba(0, 0, 0, 0.7);
-  display: flex;          /* Added: flex arrangement locks header/footer in place */
-  flex-direction: column; /* Added: content flows vertically */
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  animation: modalFadeIn 0.2s ease-out;
+  animation: modalFadeIn 0.22s ease-out;
+  box-sizing: border-box;
 }
 
-/* --- Header Section --- */
+.modal-sheet-handle {
+  display: none;
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid #2a2a2a;
   background-color: #1a1a1a;
+  flex-shrink: 0;
 }
 
 .modal-header h3 {
@@ -46,222 +58,145 @@
 }
 
 .close-header-btn {
+  width: 36px;
+  height: 36px;
   background: none;
   border: none;
-  font-size: 1.5rem;
+  border-radius: 6px;
+  font-size: 1.6rem;
+  line-height: 1;
   cursor: pointer;
   color: #757575;
-  line-height: 1;
-  padding: 0;
-  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background-color 0.2s;
+  flex-shrink: 0;
 }
 
 .close-header-btn:hover {
   color: #ffffff;
+  background-color: #2a2a2a;
 }
 
-/* --- Body & Layout Rows --- */
 .modal-body {
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  flex: 1;              /* Added: Fills available space between header and footer */
-  overflow-y: auto;     /* Added: Scrollbar handles long content arrays cleanly */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .form-row {
   display: flex;
   gap: 14px;
+  min-width: 0;
 }
 
 .form-row .form-group {
   flex: 1;
+  min-width: 0;
 }
 
-/* --- Form Labels & Inputs --- */
+.search-row {
+  align-items: stretch;
+}
+
+.search-row .form-control {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.search-row .btn-search {
+  flex: 0 0 auto;
+  min-width: 96px;
+  height: auto;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+.form-group {
+  min-width: 0;
+}
+
 .form-group label {
   display: block;
   font-size: 0.8rem;
   font-weight: 500;
   margin-bottom: 6px;
-  color: #9e9e9e; /* Dimmed secondary labels */
+  color: #9e9e9e;
+}
+
+.required {
+  color: #dc3545;
 }
 
 .form-control {
   width: 100%;
-  padding: 8px 12px;
-  background-color: #1e1e1e; /* Matching search box styling */
+  min-height: 40px;
+  padding: 10px 12px;
+  background-color: #1e1e1e;
   border: 1px solid #3a3a3a;
   border-radius: 6px;
   color: #ffffff;
   box-sizing: border-box;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   outline: none;
   transition: border-color 0.2s;
 }
 
-/* Crimson focus element layout edge styling matching parent input rings */
 .form-control:focus {
   border-color: #b01c1c;
 }
 
-/* Read-Only State for immutable fields like Reg No. */
+.form-control:disabled,
 .form-control.read-only {
   background-color: #111111;
   color: #757575;
   border-color: #222222;
   cursor: not-allowed;
-  font-weight: 600;
-  text-transform: uppercase;
 }
 
-/* SearchDropdown/Select element targeting */
-.select-field {
-  background-color: #1e1e1e;
-  cursor: pointer;
+.address-field {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.4;
 }
 
-.select-field option {
-  background-color: #1e1e1e;
-  color: #ffffff;
+.error-msg {
+  margin-top: 6px;
+  color: #dc3545;
+  font-size: 0.75rem;
+  line-height: 1.35;
 }
 
-/* --- 🌟 NEW: Customers Sub-Table Layout Area --- */
-.customers-management-section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 12px;
-  border-top: 1px solid #2a2a2a;
-  padding-top: 20px;
-}
-
-.section-control-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.section-control-header h4 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-/* Inline Add Button matching layout secondary structures */
-.btn-add-item {
-  background-color: #1a1a1a;
-  border: 1px solid #3a3a3a;
-  color: #e0e0e0;
-  padding: 6px 14px;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s;
-}
-
-.btn-add-item:hover {
-  background-color: #262626;
-  border-color: #b01c1c; /* Crimson hint highlighting on interactive path */
-  color: #ffffff;
-}
-
-/* Embedded Table Wrapper Panel */
-.table-scroll-container {
-  border: 1px solid #262626;
-  border-radius: 6px;
-  overflow: hidden;
-  background-color: #111111;
-}
-
-.modal-embedded-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 0.85rem;
-}
-
-.modal-embedded-table th {
-  background-color: #1a1a1a;
-  color: #9e9e9e;
-  font-weight: 600;
-  padding: 10px 14px;
-  border-bottom: 1px solid #2a2a2a;
-}
-
-.modal-embedded-table td {
-  padding: 6px 10px;
-  border-bottom: 1px solid #1a1a1a;
-  vertical-align: middle;
-}
-
-/* Compressed inputs sizing down context profiles within cells */
-.table-input {
-  padding: 6px 10px !important;
-  background-color: #161616 !important;
-  border-color: #2a2a2a !important;
-}
-
-.table-input:focus {
-  border-color: #b01c1c !important;
-}
-
-/* Inline Trash Button Styling */
-.btn-inline-delete {
-  background: transparent;
-  border: none;
-  font-size: 1.1rem;
-  cursor: pointer;
-  padding: 6px;
-  border-radius: 4px;
-  color: #757575;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-}
-
-.btn-inline-delete:hover {
-  background-color: rgba(176, 28, 28, 0.15); /* Soft crimson highlight hint on destructive target hover */
-  color: #cd2222;
-}
-
-/* Table empty fallback system styles */
-.table-empty-state {
-  text-align: center;
-  color: #616161;
-  padding: 30px !important;
-  font-style: italic;
-  background-color: #151515;
-}
-
-/* --- Footer Action Area --- */
 .modal-footer {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   padding: 14px 20px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
   background-color: #1a1a1a;
   border-top: 1px solid #2a2a2a;
+  flex-shrink: 0;
 }
 
-.modal-footer button {
+.modal-footer button,
+.btn-search {
+  min-height: 40px;
   padding: 8px 16px;
   border-radius: 4px;
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
   border: none;
   transition: all 0.2s;
 }
 
-/* Secondary Cancel Button Styles */
 .btn-secondary {
   background-color: #1a1a1a;
   border: 1px solid #2a2a2a !important;
@@ -273,7 +208,6 @@
   color: #ffffff;
 }
 
-/* Primary Crimson Save Button Styles */
 .btn-primary {
   background-color: #b01c1c;
   color: #ffffff;
@@ -284,37 +218,135 @@
 }
 
 .btn-primary:disabled {
-  opacity: 0.3;
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
-@media (max-width: 600px) {
-  .modal-overlay {
-    align-items: flex-end;
-    padding: 12px;
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
-  }
-
-  .modal-card {
-    width: 100%;
-    max-width: 500px;
-    max-height: calc(100dvh - 24px);
-    overflow-y: auto;
-  }
-
-  .modal-body {
-    padding: 16px;
-  }
-}
-
-/* Animation entry sequence */
 @keyframes modalFadeIn {
   from {
     opacity: 0;
-    transform: translateY(-15px);
+    transform: translateY(-12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .modal-overlay {
+    padding: 16px;
+  }
+
+  .modal-card {
+    width: min(100%, 560px);
+    max-height: calc(100dvh - 32px);
+  }
+}
+
+/* =========================================================
+   MOBILE — BOTTOM SHEET
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .modal-overlay {
+    align-items: flex-end;
+    justify-content: stretch;
+    padding: 0;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: none;
+    max-height: min(92dvh, calc(100dvh - env(safe-area-inset-top)));
+    border-radius: 16px 16px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    animation: sheetSlideUp 0.26s ease-out;
+  }
+
+  .modal-sheet-handle {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 999px;
+    background: #3a3a3a;
+    flex-shrink: 0;
+  }
+
+  .modal-header {
+    padding: 12px 16px 14px;
+  }
+
+  .modal-header h3 {
+    font-size: 1.05rem;
+  }
+
+  .modal-body {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .fields-row,
+  .search-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .search-row .btn-search {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .form-control,
+  .modal-footer button,
+  .btn-search {
+    font-size: 16px; /* avoids iOS input zoom */
+    min-height: 44px;
+  }
+
+  .address-field {
+    min-height: 96px;
+  }
+
+  .modal-footer {
+    flex-direction: column-reverse;
+    gap: 10px;
+    padding: 12px 16px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .modal-footer button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .modal-body {
+    padding: 14px;
+  }
+
+  .modal-header,
+  .modal-footer {
+    padding-left: 14px;
+    padding-right: 14px;
   }
 }

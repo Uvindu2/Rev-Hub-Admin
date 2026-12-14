@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {ChangeDetectorRef, Component, EventEmitter, HostListener, OnDestroy, OnInit, Output} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {AdminService} from '../../../services/admin.service';
@@ -11,7 +11,7 @@ import {NotificationService} from '../../../services/notificationService';
   standalone: true,
   imports: [ReactiveFormsModule, FormsModule, CommonModule],
 })
-export class AddCustomerForm implements OnInit {
+export class AddCustomerForm implements OnInit, OnDestroy {
 
   @Output() close = new EventEmitter();
   @Output() customerSaved = new EventEmitter();
@@ -19,6 +19,8 @@ export class AddCustomerForm implements OnInit {
   customerAddForm!: FormGroup;
   searchContactNumber: string = '';
   customer: any = null;
+
+  private previousBodyOverflow = '';
 
   constructor(
     private fb: FormBuilder,
@@ -30,10 +32,19 @@ export class AddCustomerForm implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
+    this.lockBodyScroll();
+  }
+
+  ngOnDestroy(): void {
+    this.unlockBodyScroll();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    this.closePopup();
   }
 
   initForm(): void {
-    // Start with form fields disabled by default since no customer exists yet
     this.customerAddForm = this.fb.group({
       customerName: [{value: '', disabled: true}, Validators.required],
       contactNumber: [{value: '', disabled: true}, Validators.required],
@@ -42,14 +53,19 @@ export class AddCustomerForm implements OnInit {
     });
   }
 
-  // Type-safe input handler to fix template casting errors
   onSearchInput(event: Event): void {
     this.searchContactNumber = (event.target as HTMLInputElement).value;
   }
 
+  onOverlayClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) {
+      this.closePopup();
+    }
+  }
+
   searchCustomer(): void {
     if (!this.searchContactNumber) {
-      console.warn('Please enter a contact number to search.');
+      this.notificationService.show('Please enter a contact number to search.', 'warning');
       return;
     }
 
@@ -58,7 +74,6 @@ export class AddCustomerForm implements OnInit {
         if (response && response.data) {
           this.customer = response.data;
 
-          // Enable form fields since the customer exists
           this.customerAddForm.disable();
 
           this.customerAddForm.patchValue({
@@ -78,7 +93,6 @@ export class AddCustomerForm implements OnInit {
           err.error?.data || 'Customer not found with this contact number.';
         this.notificationService.show('Error: ' + serverErrorMessage, 'error');
         this.handleCustomerNotFound();
-
       },
     });
   }
@@ -87,10 +101,8 @@ export class AddCustomerForm implements OnInit {
     this.customer = null;
     this.customerAddForm.reset();
 
-    // Enable the form so user can fill out details for a new customer
     this.customerAddForm.enable();
 
-    // Set contact number to the search term and disable ONLY the contact number field
     this.customerAddForm.patchValue({
       contactNumber: this.searchContactNumber
     });
@@ -102,13 +114,11 @@ export class AddCustomerForm implements OnInit {
   saveCustomer(): void {
     this.customerAddForm.enable();
     if (this.customerAddForm.valid) {
-      // Merge the existing customer ID (if editing/found) with the form values
       const payload = {
         customerId: this.customer ? this.customer.customerId : null,
-        ...this.customerAddForm.getRawValue() // Use getRawValue() to capture disabled values if needed
+        ...this.customerAddForm.getRawValue()
       };
       this.customerAddForm.disable();
-      console.log('Saving customer payload:', payload);
       this.customerSaved.emit(payload);
       this.closePopup();
     } else {
@@ -121,11 +131,21 @@ export class AddCustomerForm implements OnInit {
   }
 
   closePopup(): void {
+    this.unlockBodyScroll();
     this.close.emit();
   }
 
   isInvalid(controlName: string): boolean {
     const control = this.customerAddForm.get(controlName);
     return !!(control && control.invalid && control.touched);
+  }
+
+  private lockBodyScroll(): void {
+    this.previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+
+  private unlockBodyScroll(): void {
+    document.body.style.overflow = this.previousBodyOverflow || '';
   }
 }

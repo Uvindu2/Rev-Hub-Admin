@@ -8,9 +8,11 @@ import {
   ElementRef,
   HostListener,
   Input,
+  OnChanges,
   OnInit,
   Optional,
   Self,
+  SimpleChanges,
   ViewChild
 } from '@angular/core';
 
@@ -31,7 +33,7 @@ import {
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './search-dropdown.css',
 })
-export class SearchDropdown implements ControlValueAccessor, OnInit {
+export class SearchDropdown implements ControlValueAccessor, OnInit, OnChanges {
 
   @Input() label = '';
 
@@ -85,6 +87,12 @@ export class SearchDropdown implements ControlValueAccessor, OnInit {
 
 
   ngOnInit(): void {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['data'] || changes['bindLabel'] || changes['bindValue']) {
+      this.updateDisplayLabel();
+    }
+  }
 
 
   // =========================================
@@ -279,14 +287,11 @@ export class SearchDropdown implements ControlValueAccessor, OnInit {
       const found =
         this.data.find(
           x =>
-            x[this.bindValue] === this.value
+            x[this.bindValue] == this.value
         );
 
 
-      this.selectedDisplayLabel =
-        found
-          ? found[this.bindLabel]
-          : this.value;
+      this.selectedDisplayLabel =found? found[this.bindLabel]: (this.value ?? '');
 
     } else {
 

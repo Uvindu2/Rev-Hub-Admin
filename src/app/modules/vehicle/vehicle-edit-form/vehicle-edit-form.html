@@ -23,29 +23,58 @@
           </div>
 
           <div class="form-group">
-            <label>Make <span class="required">*</span></label>
-            <input type="text" formControlName="vehicleMake" class="form-control">
-            <div *ngIf="isInvalid('vehicleMake')" class="error-msg">Vehicle make is required.</div>
+            <label>Vehicle VIN No</label>
+            <input type="text" formControlName="vehicleVinNo" class="form-control">
           </div>
 
         </div>
 
-        <div class="vehicle-form-grid">
+        <div class="vehicle-form-grid vehicle-form-grid-four">
 
-          <div class="form-group">
-            <label>Year <span class="required">*</span></label>
-            <input type="text" formControlName="vehicleYear" class="form-control">
-            <div *ngIf="isInvalid('vehicleYear')" class="error-msg">Vehicle year is required.</div>
+          <div class="form-group vehicle-dropdown-field">
+            <app-search-dropdown
+              formControlName="make"
+              label="Make"
+              bindLabel="name"
+              bindValue="makeId"
+              [data]="makeList"
+              [showAllOption]="false"
+              errorMessage="Please select a make.">
+            </app-search-dropdown>
           </div>
-          <div class="form-group">
-            <label>Model <span class="required">*</span></label>
-            <input type="text" formControlName="vehicleModel" class="form-control">
-            <div *ngIf="isInvalid('vehicleModel')" class="error-msg">Vehicle model is required.</div>
+
+          <div class="form-group vehicle-dropdown-field">
+            <app-search-dropdown
+              formControlName="model"
+              label="Model"
+              bindLabel="name"
+              bindValue="id"
+              [data]="modelList"
+              [showAllOption]="false"
+              errorMessage="Please select a model.">
+            </app-search-dropdown>
           </div>
-          <div class="form-group">
-            <label>Colour</label>
-            <input type="text" formControlName="colour" class="form-control">
+
+          <div class="form-group vehicle-dropdown-field">
+            <app-dropdown
+              formControlName="year"
+              label="Year"
+              [data]="yearList"
+              [showAllOption]="false"
+              errorMessage="Please select a year.">
+            </app-dropdown>
           </div>
+
+          <div class="form-group vehicle-dropdown-field">
+            <app-dropdown
+              formControlName="colour"
+              label="Colour"
+              [data]="vehicleColourList"
+              [showAllOption]="false"
+              errorMessage="Please select a vehicle colour.">
+            </app-dropdown>
+          </div>
+
         </div>
 
         <div class="customers-management-section">
@@ -64,46 +93,54 @@
 
           </div>
 
-          <table class="modal-embedded-table">
+          <div class="table-scroll-container">
+            <table class="modal-embedded-table customer-details-table">
 
-            <thead>
-            <tr>
-              <th>Customer Name</th>
-              <th>Email</th>
-              <th>Contact Number</th>
-              <th *ngIf="isEditMode">Actions</th>
-            </tr>
-            </thead>
+              <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Email</th>
+                <th>Contact Number</th>
+                <th *ngIf="isEditMode">Actions</th>
+              </tr>
+              </thead>
 
-            <tbody>
+              <tbody>
 
-            <tr *ngIf="currentCustomer">
+              <tr *ngIf="currentCustomer" class="customer-data-row">
 
-              <td>{{ currentCustomer.customerName }}</td>
+                <td data-label="Customer Name">
+                  <span class="cell-value">{{ currentCustomer.customerName }}</span>
+                </td>
 
-              <td>{{ currentCustomer.email }}</td>
+                <td data-label="Email">
+                  <span class="cell-value cell-value-email">{{ currentCustomer.email }}</span>
+                </td>
 
-              <td>{{ currentCustomer.contactNumber }}</td>
+                <td data-label="Contact Number">
+                  <span class="cell-value">{{ currentCustomer.contactNumber }}</span>
+                </td>
 
-              <td class="text-center" *ngIf="isEditMode">
-                <button type="button" class="btn-inline-delete" (click)="removeCustomer()">
-                  🗑️
-                </button>
-              </td>
+                <td class="text-center actions-cell" data-label="Actions" *ngIf="isEditMode">
+                  <button type="button" class="btn-inline-delete" (click)="removeCustomer()" aria-label="Remove customer">
+                    🗑️
+                  </button>
+                </td>
 
-            </tr>
+              </tr>
 
-            <tr *ngIf="!currentCustomer">
+              <tr *ngIf="!currentCustomer">
 
-              <td [attr.colspan]="isEditMode ? 4 : 3" class="table-empty-state">
-                No customer assigned.
-              </td>
+                <td [attr.colspan]="isEditMode ? 4 : 3" class="table-empty-state">
+                  No customer assigned.
+                </td>
 
-            </tr>
+              </tr>
 
-            </tbody>
+              </tbody>
 
-          </table>
+            </table>
+          </div>
 
           <div
             *ngIf="isInvalid('customerId') && isEditMode"
