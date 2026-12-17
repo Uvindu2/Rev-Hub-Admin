@@ -15,11 +15,12 @@ import {
 
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgControl } from '@angular/forms';
+import { CdkConnectedOverlay, CdkOverlayOrigin, Overlay, ScrollStrategy } from '@angular/cdk/overlay';
 
 @Component({
   selector: 'app-item-search-dropdown',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, CdkConnectedOverlay, CdkOverlayOrigin],
   templateUrl: './item-search-dropdown.html',
   styleUrl: './item-search-dropdown.css'
 })
@@ -47,9 +48,17 @@ export class ItemSearchDropdown implements OnChanges {
   @ViewChild('dropdownTrigger')
   dropdownTrigger?: ElementRef<HTMLElement>;
 
-  overlayTop = 0;
-  overlayLeft = 0;
   overlayWidth = 0;
+  isSmallScreen = typeof window !== 'undefined' && window.innerWidth <= 700;
+  readonly overlayPositions = [
+    { originX: 'start' as const, originY: 'bottom' as const, overlayX: 'start' as const, overlayY: 'top' as const, offsetY: 4 },
+    { originX: 'start' as const, originY: 'top' as const, overlayX: 'start' as const, overlayY: 'bottom' as const, offsetY: -4 }
+  ];
+  readonly repositionScrollStrategy: ScrollStrategy;
+
+  get useViewportOverlay(): boolean {
+    return this.overlayMode && this.isSmallScreen;
+  }
 
   disabled = false;
   isOpen = false;
@@ -62,8 +71,10 @@ export class ItemSearchDropdown implements OnChanges {
 
   constructor(
     @Self() @Optional() public ngControl: NgControl,
-    private elementRef: ElementRef
+    private elementRef: ElementRef,
+    overlay: Overlay
   ) {
+    this.repositionScrollStrategy = overlay.scrollStrategies.reposition();
     if (this.ngControl) {
       this.ngControl.valueAccessor = this;
     }
@@ -133,6 +144,7 @@ export class ItemSearchDropdown implements OnChanges {
 
   @HostListener('window:resize')
   onWindowResize(): void {
+    this.isSmallScreen = window.innerWidth <= 700;
     this.updateOverlayPosition();
   }
 
@@ -142,19 +154,12 @@ export class ItemSearchDropdown implements OnChanges {
   }
 
   private updateOverlayPosition(): void {
-    if (!this.isOpen || !this.overlayMode || !this.dropdownTrigger) {
+    if (!this.isOpen || !this.useViewportOverlay || !this.dropdownTrigger) {
       return;
     }
 
     const triggerRect = this.dropdownTrigger.nativeElement.getBoundingClientRect();
-    const gap = 4;
-
     this.overlayWidth = Math.min(triggerRect.width, window.innerWidth - 16);
-    this.overlayLeft = Math.max(
-      8,
-      Math.min(triggerRect.left, window.innerWidth - this.overlayWidth - 8)
-    );
-    this.overlayTop = triggerRect.bottom + gap;
   }
 
   @HostListener('document:click', ['$event'])
