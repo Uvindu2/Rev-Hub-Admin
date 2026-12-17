@@ -59,7 +59,15 @@ export class Login {
       },
       error: (err) => {
         console.log(err);
-        this.statusError = err.error?.message || err.error?.data || 'Connection refused by server engine.';
+        const backendMessage = typeof err.error === 'string'
+          ? err.error
+          : err.error?.message || err.error?.data || err.error?.error || '';
+        if (err.status === 401 && /jwt.*(expired|invalid)|(expired|invalid).*jwt/i.test(backendMessage)) {
+          this.authService.logout();
+          this.statusError = 'Your session has expired or is invalid. Please log in again.';
+        } else {
+          this.statusError = backendMessage || 'Unable to connect to the server. Please try again.';
+        }
         this.cdRef.detectChanges();
        // this.notificationService.show(this.statusError, 'error');
       },
