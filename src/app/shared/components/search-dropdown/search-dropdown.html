@@ -9,6 +9,9 @@
        ========================================= -->
   <div
     class="dropdown-input-wrapper"
+    #dropdownTrigger
+    cdkOverlayOrigin
+    #dropdownOrigin="cdkOverlayOrigin"
     [class.invalid-border]="isInvalid"
     [class.disabled]="disabled"
     [attr.aria-disabled]="disabled"
@@ -32,9 +35,26 @@
   <!-- =========================================
        DROPDOWN PANEL
        ========================================= -->
+  <ng-container *ngIf="isOpen && !useViewportOverlay">
+    <ng-container *ngTemplateOutlet="dropdownPanel"></ng-container>
+  </ng-container>
+
+  <ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOrigin]="dropdownOrigin"
+    [cdkConnectedOverlayOpen]="isOpen && useViewportOverlay"
+    [cdkConnectedOverlayPositions]="overlayPositions"
+    [cdkConnectedOverlayWidth]="overlayWidth"
+    [cdkConnectedOverlayScrollStrategy]="repositionScrollStrategy"
+    [cdkConnectedOverlayPush]="true"
+    [cdkConnectedOverlayViewportMargin]="8">
+    <ng-container *ngTemplateOutlet="dropdownPanel"></ng-container>
+  </ng-template>
+
+  <ng-template #dropdownPanel>
   <div
     class="dropdown-options-box"
-    *ngIf="isOpen"
+    [class.overlay]="useViewportOverlay"
     (click)="$event.stopPropagation()"
   >
 
@@ -98,6 +118,7 @@
     </div>
 
   </div>
+  </ng-template>
 
 
   <!-- ERROR -->

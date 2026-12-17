@@ -58,11 +58,22 @@
             Password <span class="required">*</span>
           </label>
 
-          <input
-            class="user-form-input"
-            type="password"
-            formControlName="password"
-            placeholder="Enter password">
+          <div class="password-input-wrapper">
+            <input
+              class="user-form-input"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter password">
+
+            <button
+              type="button"
+              class="toggle-password"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+              [attr.title]="showPassword ? 'Hide password' : 'Show password'"
+              (click)="togglePasswordVisibility()">
+              {{ showPassword ? '👁️‍🗨️' : '👁️' }}
+            </button>
+          </div>
 
           <div *ngIf="isInvalid('password')" class="error-msg">
 

@@ -175,6 +175,15 @@ label {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
 }
 
+.dropdown-options-box.overlay {
+  position: relative;
+  z-index: auto;
+  top: auto;
+  left: auto;
+  width: 100%;
+  bottom: auto;
+}
+
 
 /* =========================================================
    SEARCH SECTION

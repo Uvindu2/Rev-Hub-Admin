@@ -71,6 +71,31 @@
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
 }
 
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-input-wrapper .user-form-input {
+  padding-right: 42px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  padding: 4px;
+  background: none;
+  border: none;
+  color: #8b8b93;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.toggle-password:hover {
+  color: #fff;
+}
+
 .user-form-input.ng-invalid.ng-touched {
   border-color: #dc3545 !important;
 }

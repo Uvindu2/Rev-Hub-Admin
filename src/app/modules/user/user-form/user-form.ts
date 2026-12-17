@@ -31,6 +31,7 @@ export class UserForm implements OnInit {
   userForm!: FormGroup;
   rolesList: RoleNameResponseDTO[] = [];
   isSubmitting = false;
+  showPassword = false;
 
   constructor(
     private readonly fb: FormBuilder,
@@ -71,6 +72,10 @@ export class UserForm implements OnInit {
       userRoleSelected: [[], Validators.required],
       active: [true, Validators.required]
     });
+  }
+
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
   }
 
   loadRoles(): void {

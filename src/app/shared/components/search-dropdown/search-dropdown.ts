@@ -15,6 +15,7 @@ import {
   SimpleChanges,
   ViewChild
 } from '@angular/core';
+import { CdkConnectedOverlay, CdkOverlayOrigin, Overlay, ScrollStrategy } from '@angular/cdk/overlay';
 
 import {
   ControlValueAccessor,
@@ -27,7 +28,9 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    CdkConnectedOverlay,
+    CdkOverlayOrigin
   ],
   templateUrl: './search-dropdown.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -51,10 +54,26 @@ export class SearchDropdown implements ControlValueAccessor, OnInit, OnChanges {
   @Input() showAllOption: boolean = false;
 
   @Input() allLabel: string = 'All';
+  @Input() overlayMode = false;
 
 
   @ViewChild('searchInput')
   searchInput?: ElementRef<HTMLInputElement>;
+
+  @ViewChild('dropdownTrigger')
+  dropdownTrigger?: ElementRef<HTMLElement>;
+
+  overlayWidth = 0;
+  isSmallScreen = typeof window !== 'undefined' && window.innerWidth <= 992;
+  readonly overlayPositions = [
+    { originX: 'start' as const, originY: 'bottom' as const, overlayX: 'start' as const, overlayY: 'top' as const, offsetY: 4 },
+    { originX: 'start' as const, originY: 'top' as const, overlayX: 'start' as const, overlayY: 'bottom' as const, offsetY: -4 }
+  ];
+  readonly repositionScrollStrategy: ScrollStrategy;
+
+  get useViewportOverlay(): boolean {
+    return this.overlayMode && this.isSmallScreen;
+  }
 
   disabled = false;
 
@@ -76,8 +95,10 @@ export class SearchDropdown implements ControlValueAccessor, OnInit, OnChanges {
     @Self()
     @Optional()
     public ngControl: NgControl,
-    private elementRef: ElementRef
+    private elementRef: ElementRef,
+    overlay: Overlay
   ) {
+    this.repositionScrollStrategy = overlay.scrollStrategies.reposition();
 
     if (this.ngControl) {
       this.ngControl.valueAccessor = this;
@@ -153,6 +174,7 @@ export class SearchDropdown implements ControlValueAccessor, OnInit, OnChanges {
 
     if (this.isOpen) {
       this.searchText = '';
+      this.updateOverlayWidth();
 
       setTimeout(() => {
         this.searchInput?.nativeElement.focus();
@@ -160,6 +182,21 @@ export class SearchDropdown implements ControlValueAccessor, OnInit, OnChanges {
     } else {
       this.onTouched();
     }
+  }
+
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    this.isSmallScreen = window.innerWidth <= 992;
+    this.updateOverlayWidth();
+  }
+
+  private updateOverlayWidth(): void {
+    if (!this.isOpen || !this.useViewportOverlay || !this.dropdownTrigger) {
+      return;
+    }
+
+    const triggerRect = this.dropdownTrigger.nativeElement.getBoundingClientRect();
+    this.overlayWidth = Math.min(triggerRect.width, window.innerWidth - 16);
   }
 
 

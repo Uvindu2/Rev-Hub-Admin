@@ -49,7 +49,7 @@ export class ItemSearchDropdown implements OnChanges {
   dropdownTrigger?: ElementRef<HTMLElement>;
 
   overlayWidth = 0;
-  isSmallScreen = typeof window !== 'undefined' && window.innerWidth <= 700;
+  isSmallScreen = typeof window !== 'undefined' && window.innerWidth <= 992;
   readonly overlayPositions = [
     { originX: 'start' as const, originY: 'bottom' as const, overlayX: 'start' as const, overlayY: 'top' as const, offsetY: 4 },
     { originX: 'start' as const, originY: 'top' as const, overlayX: 'start' as const, overlayY: 'bottom' as const, offsetY: -4 }
@@ -144,7 +144,7 @@ export class ItemSearchDropdown implements OnChanges {
 
   @HostListener('window:resize')
   onWindowResize(): void {
-    this.isSmallScreen = window.innerWidth <= 700;
+    this.isSmallScreen = window.innerWidth <= 992;
     this.updateOverlayPosition();
   }
 
